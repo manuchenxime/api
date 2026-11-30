@@ -1,0 +1,14 @@
+{
+    "name": "manuchenxime/api-doadores",
+    "description": "API REST de cadastro de doadores de sangue com PHP, Haki e MySQL",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "shankscode/haki": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}
