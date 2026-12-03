@@ -23,4 +23,4 @@ async function excluir(id) {
 
 return {listar, criar, editar, excluir}
 }
-export default cursoService
+export default DoadorService
