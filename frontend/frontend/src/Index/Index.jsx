@@ -5,6 +5,11 @@ function Index(){
 const [loading, setLoading] = useState(true)
 const [error, setError] = useState(false)
 const [doadores, setDoadores] = useState([])
+const [nome, setNome] =useState("")
+const [tipo_sanguineo, setTipo_sanguineo]=useState("")
+const [email, setEmail] =useState("")
+
+
 const service = DoadorService()
 async function load(service) {
     try{
@@ -30,6 +35,16 @@ load(service)
     }
     return(
         <>
+<form onSubmit={} className="formCadastro">
+<input type="text" value={nome} placeholder="Digite seu nome completo" onChange={(e)=>setNome(e.target.value)}/>
+
+<input type="text" value={tipo_sanguineo} placeholder="Informe seu tipo sanguineo" onChange={(e)=>setTipo_sanguineo(e.target.value)}/>
+
+<input type="text" value={email} placeholder="Digite seu email" onChange={(e)=>setEmail(e.target.value)}/>
+
+<button type="submit">Cadastrar</button>
+</form>
+
         {doadores.map((doador)=>
         <div key={doador.id}>
             <p>{doador.nome}</p>
