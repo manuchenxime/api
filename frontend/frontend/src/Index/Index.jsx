@@ -1,58 +1,42 @@
+import { useState, useEffect } from "react";
 
-import { useEffect, useState } from "react";
-import DoadorService from "../services/DoadorService";
-
-function Index() {
-
-    const service = DoadorService();
-
-    const [doadores, setDoadores] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(false);
-    const [mensagem, setMensagem] = useState("");
-
-    async function load() {
-        try {
-            const dados = await service.listar();
-            setDoadores(dados);
-
-        } catch (erro) {
-            console.log(erro);
-            setError(true);
-            setMensagem("Erro ao carregar doadores.");
-
-        } finally {
-            setLoading(false);
-        }
+import DoadorService from "../services/DoadorService"
+function Index(){
+const [loading, setLoading] = useState(true)
+const [error, setError] = useState(false)
+const [doadores, setDoadores] = useState([])
+const service = DoadorService()
+async function load(service) {
+    try{
+        const dados = await service.listar()
+        setDoadores(dados)
     }
-
-    useEffect(() => {
-        load();
-    }, []);
-
-    if (loading) {
-        return <h1>Carregando...</h1>;
+    catch(error){
+        console.log("erro:"+ error)
+        setError(true)
     }
-
-    if (error) {
-        return <h1>{mensagem}</h1>;
+    finally{
+        setLoading(false)
     }
-
-    return (
-        <div>
-            <h1>Lista de Doadores</h1>
-
-            {doadores.length === 0 ? (
-                <p>Nenhum doador encontrado.</p>
-            ) : (
-                doadores.map((doador) => (
-                    <div key={doador.id}>
-                        <p>{doador.nome}</p>
-                    </div>
-                ))
-            )}
+}
+    useEffect(()=>{
+load(service)
+    },[])
+    if(loading){
+        return <h1>Loading..</h1>
+    }
+    else if(error){
+        return <h1>Cannot get donaters</h1>
+    }
+    return(
+        <>
+        {doadores.map((doador)=>
+        <div key={doador.id}>
+            <p>{doador.nome}</p>
         </div>
-    );
+        )}
+        </>
+    )
 }
 
-export default Index;
+export default Index
