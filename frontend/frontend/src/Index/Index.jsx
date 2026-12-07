@@ -24,6 +24,19 @@ async function load(service) {
         setLoading(false)
     }
 }
+
+async function adicionar(e) {
+    e.preventDefault()
+
+    const dados = {
+        nome: nome,
+        tipo_sanguineo:tipo_sanguineo,
+        email
+        
+        
+}
+await service.adicionar(dados)
+
     useEffect(()=>{
 load(service)
     },[])
@@ -35,7 +48,7 @@ load(service)
     }
     return(
         <>
-<form onSubmit={} className="formCadastro">
+<form onSubmit={adicionar(e)} className="formCadastro">
 <input type="text" value={nome} placeholder="Digite seu nome completo" onChange={(e)=>setNome(e.target.value)}/>
 
 <input type="text" value={tipo_sanguineo} placeholder="Informe seu tipo sanguineo" onChange={(e)=>setTipo_sanguineo(e.target.value)}/>

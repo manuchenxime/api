@@ -1,27 +1,40 @@
-import axios from "axios";
 
+import axios from "axios"
 
-function DoadorService(){
-async function listar() {
-    const dados = await axios.get("url");
-    return Array.isArray(dados.data) ? dados.data : dados.data.dados || []
+function DoadorService() {
+
+    async function listar() {
+        const response = await axios.get("/doadores")
+
+        return Array.isArray(response.data)
+            ? response.data
+            : response.data.dados || []
+    }
+
+    async function adicionar(dados) {
+        const response = await axios.post("/doadores", dados)
+
+        return response.data
+    }
+
+    async function editar(id, dados) {
+        const response = await axios.put(`/doadores/${id}`, dados)
+
+        return response.data
+    }
+
+    async function deletar(id) {
+        const response = await axios.delete(`/doadores/${id}`)
+
+        return response.data
+    }
+
+    return {
+        listar,
+        adicionar,
+        editar,
+        deletar
+    }
 }
 
-async function adicionar(dados) {
-    const resposta = await axios.post("url", dados)
-    return resposta.data
-}
-
-async function editar(dados){
-    const resposta = await axios.put("url", dados)
-    return resposta.data
-}
-
-async function deletar(dados) {
-    const resposta = await axios.delete("url", {data:dados})
-    return resposta.data
-}
-
-return {listar, deletar, editar, adicionar}
-}
 export default DoadorService
